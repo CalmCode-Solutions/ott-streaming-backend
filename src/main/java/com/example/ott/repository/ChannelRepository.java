@@ -12,4 +12,6 @@ public interface ChannelRepository extends JpaRepository<Channel, Long> {
     List<Channel> findByIsActiveTrue();
 
     Page<Channel> findByIsActiveTrue(Pageable pageable);
+
+    List<Channel> findByIsActiveTrueOrderByIdAsc();
 }
