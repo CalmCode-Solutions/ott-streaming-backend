@@ -43,4 +43,26 @@ public class Video {
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
+
+    public int getDurationMinutes() {
+        
+    }
+
+    public Object getId() {
+        
+    }
+
+    public Object getTitle() {
+    }
+
+    public Object getType() {
+    }
+
+    public Object getGenre() {
+
+    }
+
+    public Object getPosterUrl() {
+
+    }
 }

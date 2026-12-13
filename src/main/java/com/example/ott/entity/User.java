@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
@@ -49,11 +50,11 @@ public class User {
     private Set<Video> favorites = new HashSet<>();
 
 
-    public Collection<Video> getFavorites() {
+    public Long getId() {
 
     }
 
-    public Long getId() {
+    public Arrays getFavorites() {
 
     }
 }

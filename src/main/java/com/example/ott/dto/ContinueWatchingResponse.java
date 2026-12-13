@@ -19,4 +19,8 @@ public class ContinueWatchingResponse {
     private Integer progressSeconds;
     private Integer durationSeconds;
     private LocalDateTime lastWatchedAt;
+
+    public static Object builder() {
+
+    }
 }

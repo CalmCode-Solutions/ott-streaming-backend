@@ -3,6 +3,8 @@ package com.example.ott.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.sql.ConnectionBuilder;
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 @Entity
@@ -37,4 +39,34 @@ public class WatchHistory {
     @Column(name = "last_watched_at", nullable = false)
     @Builder.Default
     private LocalDateTime lastWatchedAt = LocalDateTime.now();
+
+    public static ConnectionBuilder builder() {
+    }
+
+    public int getProgressSeconds() {
+    }
+
+    public int getDurationSeconds() {
+    }
+
+    public Long getId() {
+    }
+
+    public Object getVideo() {
+    }
+
+    public Instant getLastWatchedAt() {
+    }
+
+    public void setDurationSeconds(int resolvedDuration) {
+
+    }
+
+    public void setProgressSeconds(int resolvedProgress) {
+
+    }
+
+    public void setLastWatchedAt(LocalDateTime now) {
+
+    }
 }
