@@ -21,10 +21,6 @@ public class LibraryController {
 
     private final LibraryService libraryService;
 
-    public LibraryController(LibraryService libraryService) {
-        this.libraryService = libraryService;
-    }
-
     private String extractUserEmail(Authentication authentication) {
         if (authentication == null || !authentication.isAuthenticated()
                 || "anonymousUser".equals(authentication.getName())) {

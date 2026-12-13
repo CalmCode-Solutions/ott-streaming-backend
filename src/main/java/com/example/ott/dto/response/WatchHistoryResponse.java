@@ -4,7 +4,7 @@ import com.example.ott.entity.WatchHistory;
 
 import java.time.Instant;
 
-public record WatchHistoryResponse<VideoResponse>(
+public record WatchHistoryResponse(
         Long id,
         VideoResponse video,
         Integer progressSeconds,

@@ -1,6 +1,5 @@
 package com.example.ott.dto;
 
-import jdk.jshell.Snippet;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -17,9 +16,4 @@ public class FavoriteVideoResponse {
     private String genre;
     private String posterUrl;
     private Integer durationMinutes;
-
-
-    public static Snippet builder() {
-
-    }
 }

@@ -3,9 +3,7 @@ package com.example.ott.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDateTime;
-import java.util.Arrays;
-import java.util.Collection;
+import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -28,17 +26,26 @@ public class User {
     @Column(nullable = false, unique = true)
     private String email;
 
-    @Column(nullable = false)
-    private String password;
+    @Column(name = "full_name")
+    private String fullName;
+
+    @Column(name = "password_hash", nullable = false)
+    private String passwordHash;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    @Builder.Default
+    private Role role = Role.USER;
 
     @Column(nullable = false)
-    private String role = "USER";
+    @Builder.Default
+    private boolean enabled = true;
 
-    @Column(name = "created_at")
-    private LocalDateTime createdAt;
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private Instant createdAt;
 
     @Column(name = "updated_at")
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
 
     @ManyToMany
     @JoinTable(
@@ -49,12 +56,17 @@ public class User {
     @Builder.Default
     private Set<Video> favorites = new HashSet<>();
 
-
-    public Long getId() {
-
+    @PrePersist
+    protected void onCreate() {
+        Instant now = Instant.now();
+        if (this.createdAt == null) {
+            this.createdAt = now;
+        }
+        this.updatedAt = now;
     }
 
-    public Arrays getFavorites() {
-
+    @PreUpdate
+    protected void onUpdate() {
+        this.updatedAt = Instant.now();
     }
 }

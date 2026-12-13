@@ -3,7 +3,7 @@ package com.example.ott.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Entity
 @Table(name = "videos")
@@ -24,15 +24,17 @@ public class Video {
     @Column(columnDefinition = "TEXT")
     private String description;
 
-    @Column(nullable = false)
-    private String type; // MOVIE, SERIES, DOCUMENTARY
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 50)
+    private VideoType type; // MOVIE, SERIES, DOCUMENTARY
 
+    @Column(length = 100)
     private String genre;
 
-    @Column(name = "poster_url")
+    @Column(name = "poster_url", length = 500)
     private String posterUrl;
 
-    @Column(name = "video_url")
+    @Column(name = "video_url", length = 500)
     private String videoUrl;
 
     @Column(name = "release_year")
@@ -41,28 +43,13 @@ public class Video {
     @Column(name = "duration_minutes")
     private Integer durationMinutes;
 
-    @Column(name = "created_at")
-    private LocalDateTime createdAt;
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private Instant createdAt;
 
-    public int getDurationMinutes() {
-        
-    }
-
-    public Object getId() {
-        
-    }
-
-    public Object getTitle() {
-    }
-
-    public Object getType() {
-    }
-
-    public Object getGenre() {
-
-    }
-
-    public Object getPosterUrl() {
-
+    @PrePersist
+    void onCreate() {
+        if (createdAt == null) {
+            createdAt = Instant.now();
+        }
     }
 }

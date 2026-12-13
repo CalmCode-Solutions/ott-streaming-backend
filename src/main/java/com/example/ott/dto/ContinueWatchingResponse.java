@@ -5,7 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Data
 @Builder
@@ -18,9 +18,5 @@ public class ContinueWatchingResponse {
     private String posterUrl;
     private Integer progressSeconds;
     private Integer durationSeconds;
-    private LocalDateTime lastWatchedAt;
-
-    public static Object builder() {
-
-    }
+    private Instant lastWatchedAt;
 }

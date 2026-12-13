@@ -29,13 +29,6 @@ public class LibraryServiceImpl implements LibraryService {
     private final UserFavoriteRepository userFavoriteRepository;
     private final WatchHistoryRepository watchHistoryRepository;
 
-    public LibraryServiceImpl(UserRepository userRepository, VideoRepository videoRepository, UserFavoriteRepository userFavoriteRepository, WatchHistoryRepository watchHistoryRepository) {
-        this.userRepository = userRepository;
-        this.videoRepository = videoRepository;
-        this.userFavoriteRepository = userFavoriteRepository;
-        this.watchHistoryRepository = watchHistoryRepository;
-    }
-
     @Override
     @Transactional(readOnly = true)
     public List<FavoriteVideoResponse> getFavorites(String userEmail) {
@@ -69,7 +62,7 @@ public class LibraryServiceImpl implements LibraryService {
         User user = findUserByEmail(userEmail);
         Video video = findVideoById(videoId);
 
-        int deleted = userFavoriteRepository.deleteByUserIdAndVideoId(user.getId(), (Long) video.getId());
+        int deleted = userFavoriteRepository.deleteByUserIdAndVideoId(user.getId(), video.getId());
         if (deleted == 0) {
             throw new ResourceNotFoundException("Favorite not found for video id: " + video.getId());
         }
@@ -130,7 +123,7 @@ public class LibraryServiceImpl implements LibraryService {
         return FavoriteVideoResponse.builder()
                 .id(video.getId())
                 .title(video.getTitle())
-                .type(video.getType())
+                .type(video.getType() != null ? video.getType().name() : null)
                 .genre(video.getGenre())
                 .posterUrl(video.getPosterUrl())
                 .durationMinutes(video.getDurationMinutes())
@@ -142,7 +135,7 @@ public class LibraryServiceImpl implements LibraryService {
         return ContinueWatchingResponse.builder()
                 .videoId(video.getId())
                 .title(video.getTitle())
-                .type(video.getType())
+                .type(video.getType() != null ? video.getType().name() : null)
                 .posterUrl(video.getPosterUrl())
                 .progressSeconds(history.getProgressSeconds())
                 .durationSeconds(history.getDurationSeconds())

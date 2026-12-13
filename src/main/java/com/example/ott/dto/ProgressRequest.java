@@ -16,16 +16,4 @@ public class ProgressRequest {
 
     @Min(value = 0, message = "durationSeconds cannot be negative")
     private Integer durationSeconds;
-
-    public int getDurationSeconds() {
-
-    }
-
-    public double getProgressSeconds() {
-
-    }
-
-    public Long getVideoId() {
-
-    }
 }

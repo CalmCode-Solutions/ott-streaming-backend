@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.io.Serializable;
-import java.sql.ConnectionBuilder;
 
 @Entity
 @Table(name = "user_favorites")
@@ -25,13 +24,6 @@ public class UserFavorite {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "video_id", nullable = false)
     private Video video;
-
-    public static ConnectionBuilder builder() {
-
-    }
-
-    public Object getVideo() {
-    }
 
     @Getter
     @Setter

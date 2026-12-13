@@ -2,8 +2,9 @@ package com.example.ott.repository;
 
 import com.example.ott.entity.WatchHistory;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -13,8 +14,8 @@ public interface WatchHistoryRepository extends JpaRepository<WatchHistory, Long
 
     List<WatchHistory> findByUserIdOrderByLastWatchedAtDesc(Long userId);
 
-    Arrays findContinueWatchingByUserId(Long id);
+    @Query("SELECT wh FROM WatchHistory wh JOIN FETCH wh.video WHERE wh.user.id = :userId ORDER BY wh.lastWatchedAt DESC")
+    List<WatchHistory> findContinueWatchingByUserId(@Param("userId") Long userId);
 
-    <T> Optional<T> findByUser_IdAndVideo_Id(Long id, Object id1);
-
+    Optional<WatchHistory> findByUser_IdAndVideo_Id(Long userId, Long videoId);
 }
