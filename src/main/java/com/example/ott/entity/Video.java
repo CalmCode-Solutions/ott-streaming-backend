@@ -26,7 +26,7 @@ public class Video {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 50)
-    private VideoType type;
+    private VideoType type; // MOVIE, SERIES, DOCUMENTARY
 
     @Column(length = 100)
     private String genre;

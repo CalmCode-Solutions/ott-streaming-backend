@@ -1,0 +1,40 @@
+package com.example.ott.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.Instant;
+
+@Entity
+@Table(name = "watch_history")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class WatchHistory {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "video_id", nullable = false)
+    private Video video;
+
+    @Column(name = "progress_seconds", nullable = false)
+    @Builder.Default
+    private Integer progressSeconds = 0;
+
+    @Column(name = "duration_seconds", nullable = false)
+    @Builder.Default
+    private Integer durationSeconds = 0;
+
+    @Column(name = "last_watched_at", nullable = false)
+    @Builder.Default
+    private Instant lastWatchedAt = Instant.now();
+}

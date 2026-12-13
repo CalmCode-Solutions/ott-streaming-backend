@@ -85,4 +85,3 @@ management:
 logging:
   level:
     com.example.ott: INFO
-
