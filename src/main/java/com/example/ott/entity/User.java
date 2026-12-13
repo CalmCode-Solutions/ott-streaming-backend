@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -46,4 +47,13 @@ public class User {
     )
     @Builder.Default
     private Set<Video> favorites = new HashSet<>();
+
+
+    public Collection<Video> getFavorites() {
+
+    }
+
+    public Long getId() {
+
+    }
 }
