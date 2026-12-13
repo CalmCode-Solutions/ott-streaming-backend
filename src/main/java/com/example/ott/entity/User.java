@@ -58,11 +58,12 @@ public class User {
 
     @PrePersist
     protected void onCreate() {
-        Instant now = Instant.now();
-        if (this.createdAt == null) {
-            this.createdAt = now;
+        if (this.name == null || this.name.isBlank()) {
+            this.name = this.fullName;
         }
-        this.updatedAt = now;
+        if (this.fullName == null || this.fullName.isBlank()) {
+            this.fullName = this.name;
+        }
     }
 
     @PreUpdate

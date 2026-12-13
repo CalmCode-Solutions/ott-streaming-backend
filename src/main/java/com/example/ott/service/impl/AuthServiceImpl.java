@@ -36,6 +36,7 @@ public class AuthServiceImpl implements AuthService {
         User user = userRepository.save(User.builder()
                 .email(email)
                 .fullName(request.fullName())
+                .name(request.fullName())
                 .passwordHash(passwordEncoder.encode(request.password()))
                 .role(Role.USER)
                 .enabled(true)
